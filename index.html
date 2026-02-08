@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DanMLPedia - Mobile Legends Hero Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff5722;
+            --primary-dark: #d84315;
+            --secondary: #2196f3;
+            --dark: #0a0a14;
+            --light: #f5f5f5;
+            --gray: #ecf0f1;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --fighter: #e74c3c;
+            --mage: #9b59b6;
+            --assassin: #34495e;
+            --marksman: #f39c12;
+            --support: #1abc9c;
+            --tank: #3498db;
+            --roamer: #2ecc71;
+            --jungler: #e67e22;
+        }
+
+        body {
+            background-color: #0a0a14;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, rgba(10, 10, 20, 0.95), rgba(26, 26, 46, 0.95));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                width: 90%;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff5722, #ff9800, #2196f3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: logoGlow 3s infinite alternate;
+            text-shadow: 0 2px 10px rgba(255, 87, 34, 0.3);
+        }
+
+        @keyframes logoGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(255, 87, 34, 0.5)); }
+            50% { filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.6)); }
+            100% { filter: drop-shadow(0 0 15px rgba(33, 150, 243, 0.7)); }
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 2.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:hover, nav a.active {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+            border-color: transparent;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        nav a:hover::after {
+            left: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section with Background Slideshow */
+        .hero {
+            background: linear-gradient(rgba(10, 10, 20, 0.85), rgba(10, 10, 20, 0.9));
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-bg.active {
+            opacity: 1;
+        }
+
+        .hero-bg-1 {
+            background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+        }
+
+        .hero-bg-2 {
+            background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+        }
+
+        .hero-bg-3 {
+            background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+        }
+
+        .hero-bg-4 {
+            background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #fff, var(--primary), #ff9800);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slideIn 1s ease-out;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #ddd;
+            animation: fadeIn 1.5s ease-out 0.3s both;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Search & Filter */
+        .search-container {
+            max-width: 700px;
+            margin: 2rem auto;
+            position: relative;
+            animation: slideUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        #heroSearch {
+            width: 100%;
+            padding: 18px 25px;
+            padding-left: 60px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        #heroSearch:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 30px rgba(255, 87, 34, 0.4);
+            border-color: var(--primary);
+        }
+
+        #heroSearch::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+        }
+
+        /* Role Filter */
+        .role-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 2.5rem 0;
+            animation: slideUp 1s ease-out 0.9s both;
+        }
+
+        .role-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .role-btn.active {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .role-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .role-btn:hover::before {
+            left: 100%;
+        }
+
+        .role-all:hover, .role-all.active { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .role-fighter:hover, .role-fighter.active { background: linear-gradient(135deg, var(--fighter), #c0392b); }
+        .role-mage:hover, .role-mage.active { background: linear-gradient(135deg, var(--mage), #8e44ad); }
+        .role-assassin:hover, .role-assassin.active { background: linear-gradient(135deg, var(--assassin), #2c3e50); }
+        .role-marksman:hover, .role-marksman.active { background: linear-gradient(135deg, var(--marksman), #e67e22); }
+        .role-support:hover, .role-support.active { background: linear-gradient(135deg, var(--support), #16a085); }
+        .role-tank:hover, .role-tank.active { background: linear-gradient(135deg, var(--tank), #2980b9); }
+        .role-roamer:hover, .role-roamer.active { background: linear-gradient(135deg, var(--roamer), #27ae60); }
+        .role-jungler:hover, .role-jungler.active { background: linear-gradient(135deg, var(--jungler), #d35400); }
+
+        /* Hero Grid */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 3rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 18px;
+            }
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.6s ease-out forwards;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            border-color: var(--primary);
+        }
+
+        .hero-img {
+            height: 180px;
+            width: 100%;
+            background: linear-gradient(45deg, var(--dark), var(--secondary));
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.8));
+        }
+
+        .hero-role {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 800;
+            font-size: 0.75rem;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-info {
+            padding: 25px;
+            position: relative;
+        }
+
+        .hero-name {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-lane {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-lane i {
+            color: var(--primary);
+        }
+
+        .hero-difficulty {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .star {
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .star.filled {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: starPulse 2s infinite;
+        }
+
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Tier List Section */
+        .tierlist-section {
+            padding: 5rem 0;
+            background: linear-gradient(180deg, #0a0a14 0%, #1a1a2e 100%);
+            position: relative;
+        }
+
+        .tierlist-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .tierlist-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .tierlist-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tierlist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        .tierlist-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .tierlist-header i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .tierlist-title {
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .tierlist-rank {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tier-rank {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid;
+            transition: all 0.3s;
+        }
+
+        .tier-rank:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .tier-rank.s-tier { border-left-color: #ffd700; }
+        .tier-rank.a-tier { border-left-color: #ff9800; }
+        .tier-rank.b-tier { border-left-color: #4caf50; }
+        .tier-rank.c-tier { border-left-color: #2196f3; }
+
+        .tier-rank-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tier-heroes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tier-hero {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .tier-hero:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        /* Hero Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px 0;
+            backdrop-filter: blur(20px);
+            animation: modalFadeIn 0.4s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            width: 95%;
+            max-width: 1300px;
+            margin: 20px auto;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-60px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, var(--dark), var(--secondary));
+            color: white;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .hero-header-info {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-header-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 87, 34, 0.8);
+            transform: rotate(180deg) scale(1.1);
+            border-color: transparent;
+        }
+
+        .hero-detail {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        @media (min-width: 1200px) {
+            .hero-detail {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title i {
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .skill-list, .build-list, .tips-list, .lane-list {
+            list-style: none;
+        }
+
+        .skill-item, .build-item, .tip-item, .lane-item {
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-item:hover, .build-item:hover, .tip-item:hover, .lane-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item::before, .build-item::before, .tip-item::before, .lane-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .skill-item:hover::before, .build-item:hover::before, .tip-item:hover::before, .lane-item:hover::before {
+            left: 100%;
+        }
+
+        .skill-name {
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-name i {
+            font-size: 1.1rem;
+        }
+
+        .skill-desc, .item-desc, .tip-desc, .lane-desc {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .build-list li, .emblem-list li {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .build-list li:hover, .emblem-list li:hover {
+            transform: translateX(10px);
+            border-bottom-color: var(--primary);
+        }
+
+        .item-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s;
+        }
+
+        .item-icon:hover {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .item-stats {
+            color: #aaa;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .stat-tag {
+            background: rgba(255, 87, 34, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 87, 34, 0.3);
+            transition: all 0.3s;
+        }
+
+        .stat-tag:hover {
+            background: rgba(255, 87, 34, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(255, 87, 34, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulse 2s infinite;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 87, 34, 0.7);
+            border-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0a0a14, #1a1a2e);
+            color: white;
+            padding: 5rem 0 2.5rem;
+            margin-top: 6rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+            transform: translateX(0);
+            transition: all 0.3s;
+        }
+
+        .footer-links li:hover {
+            transform: translateX(10px);
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            padding: 8px 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 87, 34, 0.3);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-10px) rotate(15deg);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.4);
+            border-color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        .patch-info {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .hero-header-info {
+                min-width: 100%;
+            }
+
+            .hero-header-stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 0;
+            }
+
+            .logo {
+                font-size: 1.6rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                padding: 8px 16px;
+                font-size: 0.95rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                text-align: center;
+                margin-top: 20px;
+                animation: slideDown 0.4s ease-out;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-30px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            .nav-menu.active {
+                display: block;
+            }
+
+            .nav-menu ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .role-btn {
+                padding: 12px 22px;
+                font-size: 0.9rem;
+            }
+
+            .search-container {
+                margin: 1.5rem auto;
+            }
+
+            #heroSearch {
+                padding: 16px 22px 16px 55px;
+                font-size: 1rem;
+            }
+
+            .modal-content {
+                width: 98%;
+                margin: 10px auto;
+            }
+
+            .modal-header {
+                padding: 25px;
+            }
+
+            .close-modal {
+                top: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+
+            .hero-detail {
+                padding: 25px;
+                gap: 25px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .scroll-top {
+                bottom: 25px;
+                right: 25px;
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .tierlist-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) {
+            .hero-card:hover {
+                transform: none;
+            }
+            
+            .skill-item:hover, .build-item:hover, .tip-item:hover, .lane-item:hover {
+                transform: none;
+            }
+            
+            nav a:hover, .role-btn:hover, .social-icons a:hover, .scroll-top:hover,
+            .tier-hero:hover, .tierlist-card:hover, .tier-rank:hover,
+            .build-list li:hover, .emblem-list li:hover, .item-icon:hover {
+                transform: none;
+            }
+            
+            .hero-card:active {
+                transform: scale(0.98);
+            }
+            
+            .role-btn:active, .tier-hero:active {
+                transform: scale(0.95);
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>DanMLPedia</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#heroes"><i class="fas fa-users"></i> Heroes</a></li>
+                        <li><a href="#tierlist"><i class="fas fa-chart-line"></i> Tier List</a></li>
+                        <li><a href="#guides"><i class="fas fa-book"></i> Guides</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Slideshow -->
+    <section class="hero" id="home">
+        <div class="hero-bg hero-bg-1 active"></div>
+        <div class="hero-bg hero-bg-2"></div>
+        <div class="hero-bg hero-bg-3"></div>
+        <div class="hero-bg hero-bg-4"></div>
+        
+        <div class="container">
+            <h1>DanMLPedia</h1>
+            <p>Panduan terlengkap untuk semua hero Mobile Legends! Temukan tips & trik, build item terupdate patch 1.8.50, emblem, dan strategi lane untuk menjadi pro player.</p>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="heroSearch" placeholder="Cari hero berdasarkan nama, role, atau lane...">
+            </div>
+            
+            <div class="role-filter" id="roleFilter">
+                <button class="role-btn role-all active" data-role="all">
+                    <i class="fas fa-star"></i> All Heroes
+                </button>
+                <button class="role-btn role-fighter" data-role="fighter">
+                    <i class="fas fa-fist-raised"></i> Fighter
+                </button>
+                <button class="role-btn role-mage" data-role="mage">
+                    <i class="fas fa-hat-wizard"></i> Mage
+                </button>
+                <button class="role-btn role-assassin" data-role="assassin">
+                    <i class="fas fa-user-secret"></i> Assassin
+                </button>
+                <button class="role-btn role-marksman" data-role="marksman">
+                    <i class="fas fa-crosshairs"></i> Marksman
+                </button>
+                <button class="role-btn role-support" data-role="support">
+                    <i class="fas fa-hands-helping"></i> Support
+                </button>
+                <button class="role-btn role-tank" data-role="tank">
+                    <i class="fas fa-shield-alt"></i> Tank
+                </button>
+                <button class="role-btn role-roamer" data-role="roamer">
+                    <i class="fas fa-walking"></i> Roamer
+                </button>
+                <button class="role-btn role-jungler" data-role="jungler">
+                    <i class="fas fa-paw"></i> Jungler
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Grid -->
+    <section class="container" id="heroes">
+        <h2 class="section-title"><i class="fas fa-users"></i> Hero Database</h2>
+        <div class="hero-count" id="heroCount"></div>
+        <div class="hero-grid" id="heroGrid">
+            <!-- Hero cards will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Tier List Section -->
+    <section class="tierlist-section" id="tierlist">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Tier List Season 28</h2>
+            <p style="text-align: center; margin-bottom: 3rem; color: #aaa; font-size: 1.1rem;">Hero terbaik berdasarkan lane dan role untuk patch terbaru</p>
+            
+            <div class="tierlist-container" id="tierlistContainer">
+                <!-- Tier lists will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Guides Section -->
+    <section class="container" id="guides" style="padding: 5rem 0;">
+        <h2 class="section-title"><i class="fas fa-book"></i> Game Guides</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 3rem;">
+            <div class="tierlist-card">
+                <div class="tierlist-header">
+                    <i class="fas fa-gamepad"></i>
+                    <h3 class="tierlist-title">Beginner's Guide</h3>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Cara Memulai Mobile Legends</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Basic Mechanics & Controls</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Map Awareness & Objectives</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Hero Recommendation for Starters</a></li>
+                </ul>
+            </div>
+            
+            <div class="tierlist-card">
+                <div class="tierlist-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3 class="tierlist-title">Advanced Strategies</h3>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Rotations & Map Control</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Team Fight Positioning</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Objective Priority & Timing</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Draft Pick Strategies</a></li>
+                </ul>
+            </div>
+            
+            <div class="tierlist-card">
+                <div class="tierlist-header">
+                    <i class="fas fa-trophy"></i>
+                    <h3 class="tierlist-title">Ranked Tips</h3>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Solo Queue Strategies</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Meta Heroes for Each Rank</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Climbing from Epic to Mythic</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Dealing with Toxic Teammates</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Detail Modal -->
+    <div class="modal" id="heroModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="hero-header-info">
+                    <h2 id="modalHeroName">Hero Name</h2>
+                    <div id="modalHeroRole" class="hero-role" style="position: relative; display: inline-block; margin-top: 15px;">Role</div>
+                    <div id="modalHeroLane" style="margin-top: 15px; color: #ccc; font-size: 1.1rem;">
+                        <i class="fas fa-map-marker-alt"></i> <span id="modalHeroLaneText">Lane</span>
+                    </div>
+                </div>
+                
+                <div class="hero-header-stats">
+                    <div class="hero-stat">
+                        <div class="stat-value" id="modalHeroDifficulty">4</div>
+                        <div class="stat-label">Difficulty</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-value" id="modalHeroPopularity">95%</div>
+                        <div class="stat-label">Popularity</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-value" id="modalHeroRelease">2018</div>
+                        <div class="stat-label">Release</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-value" id="modalHeroSpecialty">Burst</div>
+                        <div class="stat-label">Specialty</div>
+                    </div>
+                </div>
+                
+                <button class="close-modal" id="closeModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="hero-detail">
+                <div>
+                    <div class="skills-section">
+                        <h3 class="section-title"><i class="fas fa-bolt"></i> Skills</h3>
+                        <ul class="skill-list" id="skillList"></ul>
+                    </div>
+                    
+                    <div class="tips-section">
+                        <h3 class="section-title"><i class="fas fa-lightbulb"></i> Tips & Tricks</h3>
+                        <ul class="tips-list" id="tipsList"></ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="build-section">
+                        <h3 class="section-title"><i class="fas fa-hammer"></i> Item Build & Emblem</h3>
+                        <div class="build-content">
+                            <h4 style="color: white; margin-bottom: 20px; font-size: 1.3rem;"><i class="fas fa-shopping-cart"></i> Recommended Build (Patch 1.8.50)</h4>
+                            <ul class="build-list" id="buildList"></ul>
+                            
+                            <h4 style="color: white; margin: 30px 0 20px; font-size: 1.3rem;"><i class="fas fa-gem"></i> Emblem & Battle Spell</h4>
+                            <ul class="emblem-list" id="emblemList"></ul>
+                        </div>
+                    </div>
+                    
+                    <div class="lane-section">
+                        <h3 class="section-title"><i class="fas fa-map-marked-alt"></i> Lane Strategy</h3>
+                        <ul class="lane-list" id="laneList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DanMLPedia</h3>
+                    <p style="color: #aaa; line-height: 1.8; margin-bottom: 25px;">Platform panduan terlengkap untuk Mobile Legends. Dikembangkan oleh komunitas untuk komunitas dengan data terupdate patch 1.8.50.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                        <a href="https://youtu.be/xMHJGd3wwZk?si=u-9BBRaEXNMee0Oy" target = "_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/dann_waves" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#heroes"><i class="fas fa-chevron-right"></i> Hero Database</a></li>
+                        <li><a href="#tierlist"><i class="fas fa-chevron-right"></i> Tier List</a></li>
+                        <li><a href="#guides"><i class="fas fa-chevron-right"></i> Game Guides</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@danmlpedia.com"><i class="fas fa-envelope"></i> support@danmlpedia.com</a></li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Live Chat Support</a></li>
+                        <li><a href="#"><i class="fas fa-bug"></i> Report Bug</a></li>
+                        <li><a href="#"><i class="fas fa-lightbulb"></i> Suggest Feature</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 DanMLPedia. All rights reserved. Mobile Legends: Bang Bang is a trademark of Moonton. This is a fan-made guide.</p>
+                <p class="patch-info">Data terupdate: Patch 1.8.50 | Season 28</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hero Data - Updated with more heroes and images
+        const heroes = [
+            // Assassins
+            { id: 1, name: "Gusion", role: "assassin", lane: "Mid/Jungle", difficulty: 4, specialty: "Burst/Chase", releaseDate: "2018", popularity: 95, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/778f41a8982dae7b7984b02c4c79c0e3.jpg" },
+            { id: 2, name: "Lancelot", role: "assassin", lane: "Jungle/Exp", difficulty: 4, specialty: "Burst/Chase", releaseDate: "2017", popularity: 90, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/8b8c3e8e4a6a7a8c8d9e0f1a2b3c4d5e.jpg" },
+            { id: 3, name: "Fanny", role: "assassin", lane: "Jungle", difficulty: 5, specialty: "Chase/Burst", releaseDate: "2016", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/9c9d4f9fa0b1c2d3e4f5a6b7c8d9e0f1.jpg" },
+            { id: 4, name: "Hayabusa", role: "assassin", lane: "Jungle/Exp", difficulty: 3, specialty: "Burst/Chase", releaseDate: "2017", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5.jpg" },
+            { id: 5, name: "Selena", role: "assassin", lane: "Mid/Jungle", difficulty: 4, specialty: "Burst/Poke", releaseDate: "2018", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6.jpg" },
+            { id: 6, name: "Helcurt", role: "assassin", lane: "Jungle", difficulty: 3, specialty: "Burst/Silence", releaseDate: "2018", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.jpg" },
+            { id: 7, name: "Natalia", role: "assassin", lane: "Jungle/Roam", difficulty: 3, specialty: "Ambush/Silence", releaseDate: "2016", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8.jpg" },
+            { id: 8, name: "Saber", role: "assassin", lane: "Jungle/Exp", difficulty: 2, specialty: "Burst/Control", releaseDate: "2016", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9.jpg" },
+            { id: 9, name: "Karina", role: "assassin", lane: "Jungle", difficulty: 2, specialty: "Burst/Chase", releaseDate: "2016", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0.jpg" },
+            { id: 10, name: "Ling", role: "assassin", lane: "Jungle", difficulty: 4, specialty: "Chase/Burst", releaseDate: "2019", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1.jpg" },
+            { id: 11, name: "Benedetta", role: "assassin", lane: "Exp/Jungle", difficulty: 3, specialty: "Chase/Burst", releaseDate: "2020", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2.jpg" },
+            { id: 12, name: "Mathilda", role: "assassin", lane: "Roam/Jungle", difficulty: 3, specialty: "Chase/Support", releaseDate: "2020", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3.jpg" },
+            { id: 13, name: "Aamon", role: "assassin", lane: "Jungle/Exp", difficulty: 3, specialty: "Burst/Invisible", releaseDate: "2021", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4.jpg" },
+            { id: 14, name: "Yin", role: "assassin", lane: "Exp/Jungle", difficulty: 2, specialty: "Duel/Burst", releaseDate: "2021", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5.jpg" },
+            { id: 15, name: "Arlott", role: "assassin", lane: "Exp/Roam", difficulty: 3, specialty: "Control/Chase", releaseDate: "2023", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6.jpg" },
+            { id: 16, name: "Joy", role: "assassin", lane: "Jungle/Exp", difficulty: 4, specialty: "Chase/Burst", releaseDate: "2022", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7.jpg" },
+            { id: 17, name: "Novaria", role: "assassin", lane: "Mid", difficulty: 4, specialty: "Poke/Burst", releaseDate: "2023", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8.jpg" },
+
+            // Fighters
+            { id: 18, name: "Chou", role: "fighter", lane: "Exp/Roam", difficulty: 3, specialty: "Control/Burst", releaseDate: "2016", popularity: 90, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9.jpg" },
+            { id: 19, name: "Martis", role: "fighter", lane: "Exp/Jungle", difficulty: 2, specialty: "Control/Burst", releaseDate: "2018", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0.jpg" },
+            { id: 20, name: "Alucard", role: "fighter", lane: "Jungle/Exp", difficulty: 2, specialty: "Lifesteal/Burst", releaseDate: "2016", popularity: 95, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1.jpg" },
+            { id: 21, name: "Sun", role: "fighter", lane: "Exp/Jungle", difficulty: 2, specialty: "Push/Split", releaseDate: "2017", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2.jpg" },
+            { id: 22, name: "Zilong", role: "fighter", lane: "Exp/Jungle", difficulty: 1, specialty: "Chase/Burst", releaseDate: "2016", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3.jpg" },
+            { id: 23, name: "Bane", role: "fighter", lane: "Exp/Mid", difficulty: 2, specialty: "Push/Burst", releaseDate: "2016", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4.jpg" },
+            { id: 24, name: "Freya", role: "fighter", lane: "Exp/Jungle", difficulty: 2, specialty: "Burst/Control", releaseDate: "2016", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5.jpg" },
+            { id: 25, name: "Alpha", role: "fighter", lane: "Exp/Jungle", difficulty: 2, specialty: "Sustain/Burst", releaseDate: "2017", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6.jpg" },
+            { id: 26, name: "Ruby", role: "fighter", lane: "Exp/Roam", difficulty: 2, specialty: "Control/Sustain", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7.jpg" },
+            { id: 27, name: "Lapu-Lapu", role: "fighter", lane: "Exp/Jungle", difficulty: 3, specialty: "Burst/Control", releaseDate: "2017", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8.jpg" },
+            { id: 28, name: "Roger", role: "fighter", lane: "Gold/Jungle", difficulty: 3, specialty: "Mixed/Burst", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9.jpg" },
+            { id: 29, name: "Argus", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Sustain/Duel", releaseDate: "2017", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0.jpg" },
+            { id: 30, name: "Gatotkaca", role: "fighter", lane: "Exp/Roam", difficulty: 2, specialty: "Control/Initiate", releaseDate: "2017", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1.jpg" },
+            { id: 31, name: "Hilda", role: "fighter", lane: "Roam/Exp", difficulty: 2, specialty: "Regen/Duel", releaseDate: "2017", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2.jpg" },
+            { id: 32, name: "Badang", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Control/Burst", releaseDate: "2019", popularity: 45, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3.jpg" },
+            { id: 33, name: "Terizla", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Control/Damage", releaseDate: "2019", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4.jpg" },
+            { id: 34, name: "Minsitthar", role: "fighter", lane: "Exp/Roam", difficulty: 2, specialty: "Control/Initiate", releaseDate: "2019", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5.jpg" },
+            { id: 35, name: "Thamuz", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Sustain/Duel", releaseDate: "2018", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6.jpg" },
+            { id: 36, name: "Leomord", role: "fighter", lane: "Exp/Jungle", difficulty: 3, specialty: "Burst/Control", releaseDate: "2018", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.jpg" },
+            { id: 37, name: "Dyrroth", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Burst/Armor Break", releaseDate: "2019", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8.jpg" },
+            { id: 38, name: "Masha", role: "fighter", lane: "Exp/Jungle", difficulty: 2, specialty: "Push/Duel", releaseDate: "2019", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9.jpg" },
+            { id: 39, name: "X.Borg", role: "fighter", lane: "Exp", difficulty: 3, specialty: "Poke/Burst", releaseDate: "2019", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0.jpg" },
+            { id: 40, name: "Paquito", role: "fighter", lane: "Exp", difficulty: 4, specialty: "Burst/Mobility", releaseDate: "2021", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1.jpg" },
+            { id: 41, name: "Phoveus", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Chase/Control", releaseDate: "2021", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2.jpg" },
+            { id: 42, name: "Julian", role: "fighter", lane: "Exp", difficulty: 3, specialty: "Burst/Control", releaseDate: "2022", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3.jpg" },
+            { id: 43, name: "Fredrinn", role: "fighter", lane: "Jungle/Exp", difficulty: 3, specialty: "Sustain/Burst", releaseDate: "2022", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4.jpg" },
+            { id: 44, name: "Edith", role: "fighter", lane: "Gold/Roam", difficulty: 3, specialty: "Mixed/Control", releaseDate: "2022", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5.jpg" },
+            { id: 45, name: "Cici", role: "fighter", lane: "Exp/Jungle", difficulty: 4, specialty: "Chase/Control", releaseDate: "2023", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6.jpg" },
+            { id: 46, name: "M.Layla", role: "fighter", lane: "Exp", difficulty: 4, specialty: "Burst/Mobility", releaseDate: "2023", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7.jpg" },
+
+            // Mages
+            { id: 47, name: "Lunox", role: "mage", lane: "Mid", difficulty: 3, specialty: "Burst/Sustain", releaseDate: "2018", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8.jpg" },
+            { id: 48, name: "Harley", role: "mage", lane: "Mid/Jungle", difficulty: 3, specialty: "Burst/Mobility", releaseDate: "2017", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9.jpg" },
+            { id: 49, name: "Kagura", role: "mage", lane: "Mid", difficulty: 4, specialty: "Burst/Mobility", releaseDate: "2016", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0.jpg" },
+            { id: 50, name: "Eudora", role: "mage", lane: "Mid", difficulty: 2, specialty: "Burst/Stun", releaseDate: "2016", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1.jpg" },
+            { id: 51, name: "Gord", role: "mage", lane: "Mid", difficulty: 2, specialty: "Poke/Burst", releaseDate: "2016", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2.jpg" },
+            { id: 52, name: "Cyclops", role: "mage", lane: "Mid/Jungle", difficulty: 2, specialty: "Sustain/Burst", releaseDate: "2016", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3.jpg" },
+            { id: 53, name: "Nana", role: "mage", lane: "Mid/Roam", difficulty: 1, specialty: "Control/Poke", releaseDate: "2016", popularity: 90, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4.jpg" },
+            { id: 54, name: "Vexana", role: "mage", lane: "Mid", difficulty: 2, specialty: "Burst/Control", releaseDate: "2017", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5.jpg" },
+            { id: 55, name: "Aurora", role: "mage", lane: "Mid", difficulty: 2, specialty: "Burst/Control", releaseDate: "2017", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6.jpg" },
+            { id: 56, name: "Zhask", role: "mage", lane: "Mid", difficulty: 3, specialty: "Push/Poke", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7.jpg" },
+            { id: 57, name: "Pharsa", role: "mage", lane: "Mid", difficulty: 3, specialty: "Burst/Mobility", releaseDate: "2018", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8.jpg" },
+            { id: 58, name: "Vale", role: "mage", lane: "Mid", difficulty: 3, specialty: "Burst/Control", releaseDate: "2018", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9.jpg" },
+            { id: 59, name: "Kadita", role: "mage", lane: "Mid/Roam", difficulty: 3, specialty: "Burst/Mobility", releaseDate: "2018", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0.jpg" },
+            { id: 60, name: "Esmeralda", role: "mage", lane: "Exp/Roam", difficulty: 3, specialty: "Sustain/Shield", releaseDate: "2019", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1.jpg" },
+            { id: 61, name: "Chang'e", role: "mage", lane: "Mid", difficulty: 2, specialty: "Poke/Push", releaseDate: "2019", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2.jpg" },
+            { id: 62, name: "Lylia", role: "mage", lane: "Mid", difficulty: 3, specialty: "Burst/Control", releaseDate: "2019", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3.jpg" },
+            { id: 63, name: "Valir", role: "mage", lane: "Mid/Roam", difficulty: 2, specialty: "Poke/Control", releaseDate: "2019", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4.jpg" },
+            { id: 64, name: "Luo Yi", role: "mage", lane: "Mid", difficulty: 3, specialty: "Control/Burst", releaseDate: "2020", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5.jpg" },
+            { id: 65, name: "Cecilion", role: "mage", lane: "Mid", difficulty: 2, specialty: "Poke/Sustain", releaseDate: "2020", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6.jpg" },
+            { id: 66, name: "Yve", role: "mage", lane: "Mid", difficulty: 3, specialty: "Poke/Control", releaseDate: "2021", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.jpg" },
+            { id: 67, name: "Valentina", role: "mage", lane: "Mid", difficulty: 4, specialty: "Adaptive/Burst", releaseDate: "2021", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8.jpg" },
+            { id: 68, name: "Natan", role: "mage", lane: "Gold/Mid", difficulty: 3, specialty: "Poke/Burst", releaseDate: "2021", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9.jpg" },
+            { id: 69, name: "Aulus", role: "mage", lane: "Exp", difficulty: 3, specialty: "Sustain/Damage", releaseDate: "2021", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0.jpg" },
+            { id: 70, name: "Xavier", role: "mage", lane: "Mid", difficulty: 3, specialty: "Poke/Burst", releaseDate: "2021", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1.jpg" },
+            { id: 71, name: "Phylax", role: "mage", lane: "Mid", difficulty: 4, specialty: "Control/Burst", releaseDate: "2023", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2.jpg" },
+
+            // Marksmen
+            { id: 72, name: "Miya", role: "marksman", lane: "Gold", difficulty: 1, specialty: "Push/Damage", releaseDate: "2016", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3.jpg" },
+            { id: 73, name: "Clint", role: "marksman", lane: "Gold", difficulty: 2, specialty: "Burst/Poke", releaseDate: "2016", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4.jpg" },
+            { id: 74, name: "Lesley", role: "marksman", lane: "Gold", difficulty: 2, specialty: "Burst/Stealth", releaseDate: "2017", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5.jpg" },
+            { id: 75, name: "Karrie", role: "marksman", lane: "Gold", difficulty: 2, specialty: "Damage/Tank Killer", releaseDate: "2017", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6.jpg" },
+            { id: 76, name: "Irithel", role: "marksman", lane: "Gold", difficulty: 2, specialty: "Damage/Mobility", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7.jpg" },
+            { id: 77, name: "Bruno", role: "marksman", lane: "Gold", difficulty: 2, specialty: "Burst/Critical", releaseDate: "2016", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8.jpg" },
+            { id: 78, name: "Layla", role: "marksman", lane: "Gold", difficulty: 1, specialty: "Poke/Damage", releaseDate: "2016", popularity: 95, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9.jpg" },
+            { id: 79, name: "Hanabi", role: "marksman", lane: "Gold", difficulty: 2, specialty: "Damage/Crowd Control", releaseDate: "2018", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0.jpg" },
+            { id: 80, name: "Wanwan", role: "marksman", lane: "Gold", difficulty: 4, specialty: "Mobility/Burst", releaseDate: "2019", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1.jpg" },
+            { id: 81, name: "Granger", role: "marksman", lane: "Gold/Jungle", difficulty: 3, specialty: "Burst/Poke", releaseDate: "2019", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2.jpg" },
+            { id: 82, name: "Claude", role: "marksman", lane: "Gold", difficulty: 3, specialty: "Damage/Mobility", releaseDate: "2018", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3.jpg" },
+            { id: 83, name: "Kimmy", role: "marksman", lane: "Gold/Mid", difficulty: 3, specialty: "Poke/Mobility", releaseDate: "2018", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4.jpg" },
+            { id: 84, name: "Moskov", role: "marksman", lane: "Gold", difficulty: 3, specialty: "Push/Burst", releaseDate: "2016", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5.jpg" },
+            { id: 85, name: "Popol and Kupa", role: "marksman", lane: "Gold", difficulty: 3, specialty: "Control/Push", releaseDate: "2020", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6.jpg" },
+            { id: 86, name: "Brody", role: "marksman", lane: "Gold", difficulty: 3, specialty: "Burst/Poke", releaseDate: "2020", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7.jpg" },
+            { id: 87, name: "Beatrix", role: "marksman", lane: "Gold", difficulty: 4, specialty: "Adaptive/Burst", releaseDate: "2021", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8.jpg" },
+            { id: 88, name: "Melissa", role: "marksman", lane: "Gold", difficulty: 3, specialty: "Control/Damage", releaseDate: "2022", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9.jpg" },
+            { id: 89, name: "Ixia", role: "marksman", lane: "Gold", difficulty: 3, specialty: "Burst/Poke", releaseDate: "2023", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0.jpg" },
+
+            // Supports
+            { id: 90, name: "Rafaela", role: "support", lane: "Roam", difficulty: 1, specialty: "Heal/Support", releaseDate: "2016", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1.jpg" },
+            { id: 91, name: "Angela", role: "support", lane: "Roam", difficulty: 2, specialty: "Heal/Shield", releaseDate: "2018", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2.jpg" },
+            { id: 92, name: "Diggie", role: "support", lane: "Roam", difficulty: 2, specialty: "Control/Support", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3.jpg" },
+            { id: 93, name: "Estes", role: "support", lane: "Roam", difficulty: 2, specialty: "Heal/Support", releaseDate: "2017", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4.jpg" },
+            { id: 94, name: "Kaja", role: "support", lane: "Roam", difficulty: 2, specialty: "Control/Burst", releaseDate: "2018", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5.jpg" },
+            { id: 95, name: "Faramis", role: "support", lane: "Roam/Mid", difficulty: 3, specialty: "Revive/Support", releaseDate: "2019", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6.jpg" },
+            { id: 96, name: "Carmilla", role: "support", lane: "Roam", difficulty: 3, specialty: "Control/Initiate", releaseDate: "2020", popularity: 45, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.jpg" },
+            { id: 97, name: "Floryn", role: "support", lane: "Roam", difficulty: 2, specialty: "Heal/Global", releaseDate: "2021", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8.jpg" },
+
+            // Tanks
+            { id: 98, name: "Tigreal", role: "tank", lane: "Roam/Exp", difficulty: 2, specialty: "Control/Initiate", releaseDate: "2016", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9.jpg" },
+            { id: 99, name: "Akai", role: "tank", lane: "Roam/Jungle", difficulty: 2, specialty: "Control/Initiate", releaseDate: "2016", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0.jpg" },
+            { id: 100, name: "Franco", role: "tank", lane: "Roam", difficulty: 2, specialty: "Control/Hook", releaseDate: "2016", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1.jpg" },
+            { id: 101, name: "Minotaur", role: "tank", lane: "Roam", difficulty: 2, specialty: "Heal/Control", releaseDate: "2016", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2.jpg" },
+            { id: 102, name: "Lolita", role: "tank", lane: "Roam", difficulty: 3, specialty: "Shield/Control", releaseDate: "2016", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3.jpg" },
+            { id: 103, name: "Grock", role: "tank", lane: "Roam", difficulty: 3, specialty: "Damage/Control", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4.jpg" },
+            { id: 104, name: "Johnson", role: "tank", lane: "Roam", difficulty: 3, specialty: "Initiate/Global", releaseDate: "2017", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5.jpg" },
+            { id: 105, name: "Belerick", role: "tank", lane: "Roam/Exp", difficulty: 2, specialty: "Regen/Control", releaseDate: "2018", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6.jpg" },
+            { id: 106, name: "Uranus", role: "tank", lane: "Exp/Roam", difficulty: 2, specialty: "Regen/Sustain", releaseDate: "2018", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7.jpg" },
+            { id: 107, name: "Khufra", role: "tank", lane: "Roam", difficulty: 3, specialty: "Control/Initiate", releaseDate: "2019", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8.jpg" },
+            { id: 108, name: "Atlas", role: "tank", lane: "Roam", difficulty: 4, specialty: "Control/Initiate", releaseDate: "2020", popularity: 75, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9.jpg" },
+            { id: 109, name: "Barats", role: "tank", lane: "Exp/Roam", difficulty: 3, specialty: "Sustain/Control", releaseDate: "2020", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0.jpg" },
+            { id: 110, name: "Gloo", role: "tank", lane: "Roam/Exp", difficulty: 3, specialty: "Control/Sustain", releaseDate: "2021", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1.jpg" },
+            { id: 111, name: "Edith", role: "tank", lane: "Gold/Roam", difficulty: 3, specialty: "Mixed/Control", releaseDate: "2022", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2.jpg" },
+            { id: 112, name: "Arlott", role: "tank", lane: "Roam/Exp", difficulty: 3, specialty: "Control/Chase", releaseDate: "2023", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3.jpg" },
+
+            // Roamers (Flex)
+            { id: 113, name: "Mathilda", role: "roamer", lane: "Roam/Jungle", difficulty: 3, specialty: "Chase/Support", releaseDate: "2020", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4.jpg" },
+            { id: 114, name: "Chou", role: "roamer", lane: "Roam/Exp", difficulty: 3, specialty: "Control/Burst", releaseDate: "2016", popularity: 85, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5.jpg" },
+            { id: 115, name: "Kaja", role: "roamer", lane: "Roam", difficulty: 2, specialty: "Control/Burst", releaseDate: "2018", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6.jpg" },
+            { id: 116, name: "Benedetta", role: "roamer", lane: "Roam/Exp", difficulty: 3, specialty: "Chase/Burst", releaseDate: "2020", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7.jpg" },
+
+            // Additional Heroes
+            { id: 117, name: "Aldous", role: "fighter", lane: "Exp", difficulty: 3, specialty: "Scaling/Burst", releaseDate: "2018", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8.jpg" },
+            { id: 118, name: "Alice", role: "mage", lane: "Exp/Mid", difficulty: 3, specialty: "Sustain/Dive", releaseDate: "2016", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9.jpg" },
+            { id: 119, name: "Balmond", role: "fighter", lane: "Jungle/Exp", difficulty: 1, specialty: "Sustain/Clear", releaseDate: "2016", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0.jpg" },
+            { id: 120, name: "Faramis", role: "mage", lane: "Mid/Roam", difficulty: 3, specialty: "Revive/Support", releaseDate: "2019", popularity: 50, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1.jpg" },
+            { id: 121, name: "Gatotkaca", role: "tank", lane: "Exp/Roam", difficulty: 2, specialty: "Control/Initiate", releaseDate: "2017", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2.jpg" },
+            { id: 122, name: "Harith", role: "mage", lane: "Mid", difficulty: 3, specialty: "Mobility/Burst", releaseDate: "2018", popularity: 70, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3.jpg" },
+            { id: 123, name: "Jawhead", role: "fighter", lane: "Exp/Roam", difficulty: 3, specialty: "Control/Burst", releaseDate: "2018", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4.jpg" },
+            { id: 124, name: "Khaleed", role: "fighter", lane: "Exp", difficulty: 2, specialty: "Sustain/Mobility", releaseDate: "2020", popularity: 55, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5.jpg" },
+            { id: 125, name: "Odette", role: "mage", lane: "Mid", difficulty: 2, specialty: "Burst/Control", releaseDate: "2017", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6.jpg" },
+            { id: 126, name: "Silvanna", role: "fighter", lane: "Exp/Roam", difficulty: 2, specialty: "Control/Sustain", releaseDate: "2019", popularity: 60, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7.jpg" },
+            { id: 127, name: "Vale", role: "mage", lane: "Mid", difficulty: 3, specialty: "Burst/Control", releaseDate: "2018", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8.jpg" },
+            { id: 128, name: "Wanwan", role: "marksman", lane: "Gold", difficulty: 4, specialty: "Mobility/Burst", releaseDate: "2019", popularity: 80, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9.jpg" },
+            { id: 129, name: "Xavier", role: "mage", lane: "Mid", difficulty: 3, specialty: "Poke/Burst", releaseDate: "2021", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0.jpg" },
+            { id: 130, name: "Yin", role: "fighter", lane: "Exp/Jungle", difficulty: 2, specialty: "Duel/Burst", releaseDate: "2021", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1.jpg" },
+            { id: 131, name: "Zhask", role: "mage", lane: "Mid", difficulty: 3, specialty: "Push/Poke", releaseDate: "2017", popularity: 65, img: "https://img.mobilelegends.com/thumbnail/2023/08/24/b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2.jpg" }
+        ];
+
+        // Tier List Data for Season 28
+        const tierLists = {
+            expLane: {
+                title: "EXP Lane Tier List",
+                icon: "fas fa-swords",
+                tiers: {
+                    "s-tier": {
+                        title: "S-Tier (Meta)",
+                        heroes: ["Fredrinn", "Joy", "Yu Zhong", "Esmeralda", "Paquito"],
+                        color: "#ffd700"
+                    },
+                    "a-tier": {
+                        title: "A-Tier (Strong)",
+                        heroes: ["Lapu-Lapu", "Terizla", "Thamuz", "Benedetta", "Dyrroth"],
+                        color: "#ff9800"
+                    },
+                    "b-tier": {
+                        title: "B-Tier (Viable)",
+                        heroes: ["Chou", "Masha", "X.Borg", "Alpha", "Badang"],
+                        color: "#4caf50"
+                    },
+                    "c-tier": {
+                        title: "C-Tier (Situational)",
+                        heroes: ["Zilong", "Sun", "Freya", "Hilda", "Aldous"],
+                        color: "#2196f3"
+                    }
+                }
+            },
+            goldLane: {
+                title: "Gold Lane Tier List",
+                icon: "fas fa-crosshairs",
+                tiers: {
+                    "s-tier": {
+                        title: "S-Tier (Meta)",
+                        heroes: ["Beatrix", "Wanwan", "Brody", "Claude", "Melissa"],
+                        color: "#ffd700"
+                    },
+                    "a-tier": {
+                        title: "A-Tier (Strong)",
+                        heroes: ["Irithel", "Karrie", "Granger", "Moskov", "Clint"],
+                        color: "#ff9800"
+                    },
+                    "b-tier": {
+                        title: "B-Tier (Viable)",
+                        heroes: ["Miya", "Lesley", "Hanabi", "Popol and Kupa", "Ixia"],
+                        color: "#4caf50"
+                    },
+                    "c-tier": {
+                        title: "C-Tier (Situational)",
+                        heroes: ["Layla", "Bruno", "Kimmy", "Natan", "Edith"],
+                        color: "#2196f3"
+                    }
+                }
+            },
+            midLane: {
+                title: "Mid Lane Tier List",
+                icon: "fas fa-hat-wizard",
+                tiers: {
+                    "s-tier": {
+                        title: "S-Tier (Meta)",
+                        heroes: ["Valentina", "Novaria", "Yve", "Pharsa", "Lylia"],
+                        color: "#ffd700"
+                    },
+                    "a-tier": {
+                        title: "A-Tier (Strong)",
+                        heroes: ["Cecilion", "Kagura", "Lunox", "Chang'e", "Xavier"],
+                        color: "#ff9800"
+                    },
+                    "b-tier": {
+                        title: "B-Tier (Viable)",
+                        heroes: ["Eudora", "Vale", "Aurora", "Gord", "Zhask"],
+                        color: "#4caf50"
+                    },
+                    "c-tier": {
+                        title: "C-Tier (Situational)",
+                        heroes: ["Cyclops", "Nana", "Vexana", "Harley", "Kadita"],
+                        color: "#2196f3"
+                    }
+                }
+            },
+            jungle: {
+                title: "Jungle Tier List",
+                icon: "fas fa-paw",
+                tiers: {
+                    "s-tier": {
+                        title: "S-Tier (Meta)",
+                        heroes: ["Ling", "Fanny", "Gusion", "Lancelot", "Fredrinn"],
+                        color: "#ffd700"
+                    },
+                    "a-tier": {
+                        title: "A-Tier (Strong)",
+                        heroes: ["Hayabusa", "Karina", "Aamon", "Joy", "Roger"],
+                        color: "#ff9800"
+                    },
+                    "b-tier": {
+                        title: "B-Tier (Viable)",
+                        heroes: ["Alucard", "Saber", "Selena", "Helcurt", "Balmond"],
+                        color: "#4caf50"
+                    },
+                    "c-tier": {
+                        title: "C-Tier (Situational)",
+                        heroes: ["Natalia", "Yi Sun-shin", "Bane", "Granger", "Barats"],
+                        color: "#2196f3"
+                    }
+                }
+            },
+            roamer: {
+                title: "Roamer Tier List",
+                icon: "fas fa-walking",
+                tiers: {
+                    "s-tier": {
+                        title: "S-Tier (Meta)",
+                        heroes: ["Mathilda", "Atlas", "Khufra", "Diggie", "Kaja"],
+                        color: "#ffd700"
+                    },
+                    "a-tier": {
+                        title: "A-Tier (Strong)",
+                        heroes: ["Chou", "Rafaela", "Angela", "Lolita", "Grock"],
+                        color: "#ff9800"
+                    },
+                    "b-tier": {
+                        title: "B-Tier (Viable)",
+                        heroes: ["Tigreal", "Franco", "Minsitthar", "Belerick", "Carmilla"],
+                        color: "#4caf50"
+                    },
+                    "c-tier": {
+                        title: "C-Tier (Situational)",
+                        heroes: ["Akai", "Johnson", "Minotaur", "Hilda", "Ruby"],
+                        color: "#2196f3"
+                    }
+                }
+            }
+        };
+
+        // Item Builds - Updated for Patch 1.8.50
+        const itemBuilds = {
+            assassin: [
+                { 
+                    name: "Hunter Strike", 
+                    stats: "+80 Physical Attack, +10% Cooldown Reduction, +15 Physical Penetration, Unique Passive: Hitting enemy heroes with skills increases movement speed by 50% for 2s" 
+                },
+                { 
+                    name: "Bloodlust Axe", 
+                    stats: "+70 Physical Attack, +10% Cooldown Reduction, +20% Spell Vamp, Unique Passive: Dealing damage with skills restores HP" 
+                },
+                { 
+                    name: "Endless Battle", 
+                    stats: "+65 Physical Attack, +250 HP, +5% Movement Speed, +10% Cooldown Reduction, Unique Passive: After using a skill, next basic attack deals extra true damage" 
+                },
+                { 
+                    name: "Blade of Despair", 
+                    stats: "+160 Physical Attack, +5% Movement Speed, Unique Passive: Deals 25% more damage to enemies under 50% HP" 
+                },
+                { 
+                    name: "Malefic Roar", 
+                    stats: "+60 Physical Attack, +40% Physical Penetration, Unique Passive: Basic attacks ignore 20% of target's Physical Defense" 
+                },
+                { 
+                    name: "Immortality", 
+                    stats: "+800 HP, +40 Physical Defense, Unique Passive: Revive with 15% HP and 30% mana after dying, 210s cooldown" 
+                }
+            ],
+            fighter: [
+                { 
+                    name: "Warrior Boots", 
+                    stats: "+22 Physical Defense, +40 Movement Speed, Unique Passive: Reduces basic attack damage taken by 15%" 
+                },
+                { 
+                    name: "Bloodlust Axe", 
+                    stats: "+70 Physical Attack, +10% Cooldown Reduction, +20% Spell Vamp, Unique Passive: Dealing damage with skills restores HP" 
+                },
+                { 
+                    name: "Dominance Ice", 
+                    stats: "+500 Mana, +70 Physical Defense, +5% Movement Speed, Unique Passive: Reduces nearby enemies' attack speed by 30% and HP regen by 50%" 
+                },
+                { 
+                    name: "Queen's Wings", 
+                    stats: "+1000 HP, +10% Cooldown Reduction, Unique Passive: When HP drops below 40%, gain 50% damage reduction and 30% spell vamp for 5s" 
+                },
+                { 
+                    name: "Blade of Despair", 
+                    stats: "+160 Physical Attack, +5% Movement Speed, Unique Passive: Deals 25% more damage to enemies under 50% HP" 
+                },
+                { 
+                    name: "Athena's Shield", 
+                    stats: "+900 HP, +56 Magic Defense, Unique Passive: Gains a shield that absorbs 1000 magic damage when taking magic damage, 30s cooldown" 
+                }
+            ],
+            mage: [
+                { 
+                    name: "Arcane Boots", 
+                    stats: "+40 Movement Speed, +10 Magic Penetration, Unique Passive: +10% Cooldown Reduction" 
+                },
+                { 
+                    name: "Clock of Destiny", 
+                    stats: "+60 Magic Power, +615 HP, +600 Mana, Unique Passive: Gains 20 Magic Power, 35 HP, and 10 Mana every 30s up to 10 stacks" 
+                },
+                { 
+                    name: "Lightning Truncheon", 
+                    stats: "+75 Magic Power, +300 Mana, +10% Cooldown Reduction, Unique Passive: Every 6s, next skill deals extra magic damage to up to 3 enemies" 
+                },
+                { 
+                    name: "Genius Wand", 
+                    stats: "+75 Magic Power, +5% Movement Speed, +10 Magic Penetration, Unique Passive: Dealing damage reduces target's Magic Defense by 3-10 for 2s" 
+                },
+                { 
+                    name: "Holy Crystal", 
+                    stats: "+100 Magic Power, Unique Passive: Increases total Magic Power by 21-35% based on level" 
+                },
+                { 
+                    name: "Blood Wings", 
+                    stats: "+150 Magic Power, +150 HP, Unique Passive: Gains a shield equal to 200% Magic Power" 
+                }
+            ],
+            marksman: [
+                { 
+                    name: "Swift Boots", 
+                    stats: "+15% Attack Speed, +40 Movement Speed, Unique Passive: +5% Movement Speed" 
+                },
+                { 
+                    name: "Windtalker", 
+                    stats: "+40% Attack Speed, +20 Movement Speed, +10% Critical Chance, Unique Passive: Every 4s, next basic attack deals magic damage to up to 3 enemies" 
+                },
+                { 
+                    name: "Berserker's Fury", 
+                    stats: "+65 Physical Attack, +25% Critical Chance, +40% Critical Damage, Unique Passive: Critical hits increase Physical Attack by 5% for 2s" 
+                },
+                { 
+                    name: "Scarlet Phantom", 
+                    stats: "+30 Physical Attack, +20% Attack Speed, +10% Critical Chance, Unique Passive: Critical hits increase attack speed by 30% and critical chance by 5% for 2s" 
+                },
+                { 
+                    name: "Blade of Despair", 
+                    stats: "+160 Physical Attack, +5% Movement Speed, Unique Passive: Deals 25% more damage to enemies under 50% HP" 
+                },
+                { 
+                    name: "Wind of Nature", 
+                    stats: "+30 Physical Attack, +20% Attack Speed, Unique Active: Become immune to physical damage for 2s, 70s cooldown" 
+                }
+            ],
+            tank: [
+                { 
+                    name: "Tough Boots", 
+                    stats: "+22 Magic Defense, +40 Movement Speed, +30% Resilience, Unique Passive: Reduces crowd control duration by 30%" 
+                },
+                { 
+                    name: "Dominance Ice", 
+                    stats: "+500 Mana, +70 Physical Defense, +5% Movement Speed, Unique Passive: Reduces nearby enemies' attack speed by 30% and HP regen by 50%" 
+                },
+                { 
+                    name: "Antique Cuirass", 
+                    stats: "+920 HP, +54 Physical Defense, Unique Passive: Reduces damage from basic attacks by 8% (ranged) / 12% (melee)" 
+                },
+                { 
+                    name: "Athena's Shield", 
+                    stats: "+900 HP, +56 Magic Defense, Unique Passive: Gains a shield that absorbs 1000 magic damage when taking magic damage, 30s cooldown" 
+                },
+                { 
+                    name: "Guardian Helmet", 
+                    stats: "+1550 HP, +20 HP Regen, Unique Passive: Out of combat for 5s, regenerates 5% max HP per second" 
+                },
+                { 
+                    name: "Immortality", 
+                    stats: "+800 HP, +40 Physical Defense, Unique Passive: Revive with 15% HP and 30% mana after dying, 210s cooldown" 
+                }
+            ],
+            support: [
+                { 
+                    name: "Tough Boots", 
+                    stats: "+22 Magic Defense, +40 Movement Speed, +30% Resilience, Unique Passive: Reduces crowd control duration by 30%" 
+                },
+                { 
+                    name: "Enchanted Talisman", 
+                    stats: "+50 Magic Power, +250 HP, +20% Cooldown Reduction, +15 Mana Regen, Unique Passive: Restores 10% max Mana every 10s" 
+                },
+                { 
+                    name: "Dominance Ice", 
+                    stats: "+500 Mana, +70 Physical Defense, +5% Movement Speed, Unique Passive: Reduces nearby enemies' attack speed by 30% and HP regen by 50%" 
+                },
+                { 
+                    name: "Oracle", 
+                    stats: "+850 HP, +42 Magic Defense, +10% Cooldown Reduction, Unique Passive: Increases shield and heal effects by 30%" 
+                },
+                { 
+                    name: "Athena's Shield", 
+                    stats: "+900 HP, +56 Magic Defense, Unique Passive: Gains a shield that absorbs 1000 magic damage when taking magic damage, 30s cooldown" 
+                },
+                { 
+                    name: "Immortality", 
+                    stats: "+800 HP, +40 Physical Defense, Unique Passive: Revive with 15% HP and 30% mana after dying, 210s cooldown" 
+                }
+            ],
+            roamer: [
+                { 
+                    name: "Tough Boots", 
+                    stats: "+22 Magic Defense, +40 Movement Speed, +30% Resilience, Unique Passive: Reduces crowd control duration by 30%" 
+                },
+                { 
+                    name: "Dominance Ice", 
+                    stats: "+500 Mana, +70 Physical Defense, +5% Movement Speed, Unique Passive: Reduces nearby enemies' attack speed by 30% and HP regen by 50%" 
+                },
+                { 
+                    name: "Antique Cuirass", 
+                    stats: "+920 HP, +54 Physical Defense, Unique Passive: Reduces damage from basic attacks by 8% (ranged) / 12% (melee)" 
+                },
+                { 
+                    name: "Athena's Shield", 
+                    stats: "+900 HP, +56 Magic Defense, Unique Passive: Gains a shield that absorbs 1000 magic damage when taking magic damage, 30s cooldown" 
+                },
+                { 
+                    name: "Guardian Helmet", 
+                    stats: "+1550 HP, +20 HP Regen, Unique Passive: Out of combat for 5s, regenerates 5% max HP per second" 
+                },
+                { 
+                    name: "Immortality", 
+                    stats: "+800 HP, +40 Physical Defense, Unique Passive: Revive with 15% HP and 30% mana after dying, 210s cooldown" 
+                }
+            ],
+            jungler: [
+                { 
+                    name: "Warrior Boots", 
+                    stats: "+22 Physical Defense, +40 Movement Speed, Unique Passive: Reduces basic attack damage taken by 15%" 
+                },
+                { 
+                    name: "Bloodlust Axe", 
+                    stats: "+70 Physical Attack, +10% Cooldown Reduction, +20% Spell Vamp, Unique Passive: Dealing damage with skills restores HP" 
+                },
+                { 
+                    name: "Endless Battle", 
+                    stats: "+65 Physical Attack, +250 HP, +5% Movement Speed, +10% Cooldown Reduction, Unique Passive: After using a skill, next basic attack deals extra true damage" 
+                },
+                { 
+                    name: "Blade of Despair", 
+                    stats: "+160 Physical Attack, +5% Movement Speed, Unique Passive: Deals 25% more damage to enemies under 50% HP" 
+                },
+                { 
+                    name: "Hunter Strike", 
+                    stats: "+80 Physical Attack, +10% Cooldown Reduction, +15 Physical Penetration, Unique Passive: Hitting enemy heroes with skills increases movement speed by 50% for 2s" 
+                },
+                { 
+                    name: "Immortality", 
+                    stats: "+800 HP, +40 Physical Defense, Unique Passive: Revive with 15% HP and 30% mana after dying, 210s cooldown" 
+                }
+            ]
+        };
+
+        // Emblem Data - Updated for current patch
+        const emblemData = {
+            assassin: {
+                name: "Assassin Emblem",
+                talents: [
+                    "Agility (+6% Movement Speed)",
+                    "Invasion (+12 Physical Penetration)",
+                    "Killing Spree (Kills restore 15% HP and increase movement speed by 20% for 5s)"
+                ],
+                stats: "+12 Physical Attack, +5% Cooldown Reduction, +6% Movement Speed"
+            },
+            fighter: {
+                name: "Fighter Emblem",
+                talents: [
+                    "Bravery (+15 Physical Attack)",
+                    "Festival of Blood (+10% Spell Vamp)",
+                    "Unbending Will (Below 40% HP, gain 20% Damage Reduction for 4s)"
+                ],
+                stats: "+15 Physical Attack, +225 HP, +5% Cooldown Reduction"
+            },
+            mage: {
+                name: "Mage Emblem",
+                talents: [
+                    "Agility (+6% Movement Speed)",
+                    "Observation (+12 Magic Penetration)",
+                    "Impure Rage (Skills deal extra 5% of target's current HP as magic damage)"
+                ],
+                stats: "+15 Magic Power, +5% Cooldown Reduction, +6% Movement Speed"
+            },
+            marksman: {
+                name: "Marksman Emblem",
+                talents: [
+                    "Swift (+10% Attack Speed)",
+                    "Doom (+8% Critical Chance)",
+                    "Weakness Finder (Basic attacks reduce target's attack speed by 60% and movement speed by 30% for 1.5s)"
+                ],
+                stats: "+8% Attack Speed, +8 Physical Attack, +5% Critical Chance"
+            },
+            tank: {
+                name: "Tank Emblem",
+                talents: [
+                    "Fortitude (+250 HP)",
+                    "Inspire (+10% Cooldown Reduction)",
+                    "Tenacity (When HP below 40%, gain 20% Damage Reduction for 4s)"
+                ],
+                stats: "+250 HP, +15 Physical Defense, +15 Magic Defense"
+            },
+            support: {
+                name: "Support Emblem",
+                talents: [
+                    "Agility (+6% Movement Speed)",
+                    "Recovery (+12 HP Regen per second)",
+                    "Focusing Mark (Dealing damage marks enemies for 3s, allies deal 8% more damage to marked enemies)"
+                ],
+                stats: "+6% Movement Speed, +225 HP, +8% Cooldown Reduction"
+            },
+            roamer: {
+                name: "Roamer Emblem",
+                talents: [
+                    "Agility (+6% Movement Speed)",
+                    "Recovery (+12 HP Regen per second)",
+                    "Avarice (Earn 5 extra gold per second when not having the lowest gold on team)"
+                ],
+                stats: "+6% Movement Speed, +225 HP, +10% Cooldown Reduction"
+            },
+            jungler: {
+                name: "Assassin Emblem (Jungle)",
+                talents: [
+                    "Agility (+6% Movement Speed)",
+                    "Invasion (+12 Physical Penetration)",
+                    "Bounty Hunter (Kills and assists grant extra 120 gold)"
+                ],
+                stats: "+12 Physical Attack, +5% Cooldown Reduction, +6% Movement Speed"
+            }
+        };
+
+        // Battle Spells - Updated
+        const battleSpells = {
+            assassin: ["Retribution (Jungle)", "Execute", "Flicker", "Purify"],
+            fighter: ["Execute", "Flicker", "Vengeance", "Purify"],
+            mage: ["Flicker", "Purify", "Flameshot", "Sprint"],
+            marksman: ["Flicker", "Purify", "Aegis", "Sprint"],
+            tank: ["Flicker", "Vengeance", "Execute", "Purify"],
+            support: ["Flicker", "Heal", "Purify", "Sprint"],
+            roamer: ["Flicker", "Execute", "Sprint", "Purify"],
+            jungler: ["Retribution", "Execute", "Flicker", "Purify"]
+        };
+
+        // DOM Elements
+        const heroGrid = document.getElementById('heroGrid');
+        const roleFilter = document.getElementById('roleFilter');
+        const heroSearch = document.getElementById('heroSearch');
+        const heroModal = document.getElementById('heroModal');
+        const closeModal = document.getElementById('closeModal');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const scrollTop = document.getElementById('scrollTop');
+        const heroCount = document.getElementById('heroCount');
+        const tierlistContainer = document.getElementById('tierlistContainer');
+        const heroBgs = document.querySelectorAll('.hero-bg');
+
+        // Current State
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let filteredHeroes = [];
+        let bgSlideIndex = 0;
+
+        // Initialize the app
+        function init() {
+            displayHeroes(heroes);
+            setupEventListeners();
+            updateHeroCount(heroes.length);
+            displayTierLists();
+            startBackgroundSlideshow();
+            
+            // Add animation delay to hero cards
+            setTimeout(() => {
+                document.querySelectorAll('.hero-card').forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.05}s`;
+                });
+            }, 100);
+        }
+
+        // Background Slideshow for Hero Section
+        function startBackgroundSlideshow() {
+            setInterval(() => {
+                heroBgs[bgSlideIndex].classList.remove('active');
+                bgSlideIndex = (bgSlideIndex + 1) % heroBgs.length;
+                heroBgs[bgSlideIndex].classList.add('active');
+            }, 5000);
+        }
+
+        // Display heroes in grid
+        function displayHeroes(heroesToShow) {
+            heroGrid.innerHTML = '';
+            
+            if (heroesToShow.length === 0) {
+                heroGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px;">
+                        <i class="fas fa-search" style="font-size: 4rem; color: var(--primary); margin-bottom: 25px; animation: pulse 2s infinite;"></i>
+                        <h3 style="color: #ccc; font-size: 1.5rem; margin-bottom: 15px;">Hero tidak ditemukan</h3>
+                        <p style="color: #888; font-size: 1.1rem;">Coba gunakan kata kunci lain atau pilih role berbeda</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            heroesToShow.forEach((hero, index) => {
+                const heroCard = document.createElement('div');
+                heroCard.className = 'hero-card';
+                heroCard.dataset.id = hero.id;
+                heroCard.style.animationDelay = `${index * 0.05}s`;
+                
+                // Determine role color
+                const roleColor = getRoleColor(hero.role);
+                
+                // Generate difficulty stars
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += `<i class="fas fa-star star ${i <= hero.difficulty ? 'filled' : ''}"></i>`;
+                }
+                
+                // Use hero image if available, otherwise use gradient
+                const bgStyle = hero.img 
+                    ? `background: url('${hero.img}') center/cover;`
+                    : `background: linear-gradient(135deg, ${getRoleGradient(hero.role)});`;
+                
+                heroCard.innerHTML = `
+                    <div class="hero-img" style="${bgStyle}">
+                        <div class="hero-role" style="background-color: ${roleColor}">${hero.role.toUpperCase()}</div>
+                    </div>
+                    <div class="hero-info">
+                        <h3 class="hero-name">${hero.name}</h3>
+                        <p class="hero-lane">
+                            <i class="fas fa-map-marker-alt"></i> ${hero.lane}
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <div class="hero-difficulty">
+                                <span style="font-size: 0.85rem; color: #aaa;">Difficulty:</span>
+                                ${starsHtml}
+                            </div>
+                            <div style="font-size: 0.8rem; color: var(--primary); background: rgba(255, 87, 34, 0.1); padding: 5px 12px; border-radius: 15px; border: 1px solid rgba(255, 87, 34, 0.3);">
+                                ${hero.popularity}% POP
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                heroCard.addEventListener('click', () => openHeroModal(hero));
+                heroGrid.appendChild(heroCard);
+            });
+        }
+
+        // Display tier lists
+        function displayTierLists() {
+            tierlistContainer.innerHTML = '';
+            
+            Object.keys(tierLists).forEach(key => {
+                const tierList = tierLists[key];
+                const tierCard = document.createElement('div');
+                tierCard.className = 'tierlist-card';
+                
+                let tierHtml = `
+                    <div class="tierlist-header">
+                        <i class="${tierList.icon}"></i>
+                        <h3 class="tierlist-title">${tierList.title}</h3>
+                    </div>
+                    <div class="tierlist-rank">
+                `;
+                
+                Object.keys(tierList.tiers).forEach(tierKey => {
+                    const tier = tierList.tiers[tierKey];
+                    tierHtml += `
+                        <div class="tier-rank ${tierKey}">
+                            <h4 class="tier-rank-title" style="color: ${tier.color}">
+                                <i class="fas fa-crown"></i> ${tier.title}
+                            </h4>
+                            <div class="tier-heroes">
+                                ${tier.heroes.map(hero => `<span class="tier-hero">${hero}</span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                tierHtml += `</div>`;
+                tierCard.innerHTML = tierHtml;
+                tierlistContainer.appendChild(tierCard);
+            });
+        }
+
+        // Open hero modal with details
+        function openHeroModal(hero) {
+            // Set hero name and stats
+            document.getElementById('modalHeroName').textContent = hero.name;
+            const roleElement = document.getElementById('modalHeroRole');
+            roleElement.textContent = hero.role.toUpperCase();
+            roleElement.style.backgroundColor = getRoleColor(hero.role);
+            
+            document.getElementById('modalHeroLaneText').textContent = hero.lane;
+            document.getElementById('modalHeroDifficulty').textContent = hero.difficulty;
+            document.getElementById('modalHeroPopularity').textContent = `${hero.popularity}%`;
+            document.getElementById('modalHeroRelease').textContent = hero.releaseDate;
+            document.getElementById('modalHeroSpecialty').textContent = hero.specialty;
+            
+            // Populate skills
+            const skillList = document.getElementById('skillList');
+            skillList.innerHTML = '';
+            
+            const skills = generateHeroSkills(hero);
+            skills.forEach((skill, index) => {
+                const li = document.createElement('li');
+                li.className = 'skill-item';
+                li.innerHTML = `
+                    <div class="skill-name">
+                        <i class="fas fa-bolt"></i> ${skill.name}
+                    </div>
+                    <div class="skill-desc">${skill.desc}</div>
+                `;
+                skillList.appendChild(li);
+            });
+            
+            // Populate build items
+            const buildList = document.getElementById('buildList');
+            buildList.innerHTML = '';
+            
+            const buildItems = itemBuilds[hero.role] || itemBuilds.assassin;
+            buildItems.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'build-item';
+                li.innerHTML = `
+                    <div class="item-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="item-info">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-stats">
+                            <span class="stat-tag">${item.stats.split(',')[0]}</span>
+                            ${item.stats.split(',').slice(1).map(stat => `<span class="stat-tag">${stat.trim()}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                buildList.appendChild(li);
+            });
+            
+            // Populate emblem and battle spell
+            const emblemList = document.getElementById('emblemList');
+            emblemList.innerHTML = '';
+            
+            // Emblem
+            const emblem = emblemData[hero.role] || emblemData.assassin;
+            const emblemItem = document.createElement('li');
+            emblemItem.className = 'build-item';
+            emblemItem.innerHTML = `
+                <div class="item-icon" style="background: linear-gradient(135deg, var(--warning), #ff9800);">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="item-info">
+                    <div class="item-name">${emblem.name}</div>
+                    <div class="item-stats">
+                        ${emblem.talents.map(talent => `<span class="stat-tag">${talent}</span>`).join('')}
+                    </div>
+                    <div class="item-desc" style="margin-top: 12px; color: #aaa; font-size: 0.9rem;">${emblem.stats}</div>
+                </div>
+            `;
+            emblemList.appendChild(emblemItem);
+            
+            // Battle Spell
+            const recommendedSpells = battleSpells[hero.role] || battleSpells.assassin;
+            const spellItem = document.createElement('li');
+            spellItem.className = 'build-item';
+            spellItem.innerHTML = `
+                <div class="item-icon" style="background: linear-gradient(135deg, var(--secondary), #2196f3);">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="item-info">
+                    <div class="item-name">Recommended Battle Spells</div>
+                    <div class="item-stats">
+                        ${recommendedSpells.map(spell => `<span class="stat-tag">${spell}</span>`).join('')}
+                    </div>
+                    <div class="item-desc" style="margin-top: 12px; color: #aaa; font-size: 0.9rem;">Choose based on team composition and enemy lineup</div>
+                </div>
+            `;
+            emblemList.appendChild(spellItem);
+            
+            // Populate tips
+            const tipsList = document.getElementById('tipsList');
+            tipsList.innerHTML = '';
+            
+            const tips = generateHeroTips(hero);
+            tips.forEach((tip, index) => {
+                const li = document.createElement('li');
+                li.className = 'tip-item';
+                li.innerHTML = `
+                    <div class="tip-desc">
+                        <i class="fas fa-lightbulb" style="color: var(--primary); margin-right: 10px;"></i>
+                        ${tip}
+                    </div>
+                `;
+                tipsList.appendChild(li);
+            });
+            
+            // Populate lane tips
+            const laneList = document.getElementById('laneList');
+            laneList.innerHTML = '';
+            
+            const laneTips = generateLaneTips(hero);
+            laneTips.forEach(tip => {
+                const li = document.createElement('li');
+                li.className = 'lane-item';
+                li.innerHTML = `
+                    <div class="lane-desc">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i>
+                        ${tip}
+                    </div>
+                `;
+                laneList.appendChild(li);
+            });
+            
+            // Show modal
+            heroModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Add animation to modal items
+            setTimeout(() => {
+                document.querySelectorAll('.skill-item, .build-item, .tip-item, .lane-item').forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.1}s`;
+                    item.classList.add('animated');
+                });
+            }, 100);
+        }
+
+        // Generate hero skills based on role
+        function generateHeroSkills(hero) {
+            const baseSkills = {
+                assassin: [
+                    { name: "Swift Strike", desc: "Dash forward, dealing physical damage to enemies in path. Can be used again within 3s." },
+                    { name: "Shadow Step", desc: "Become untargetable and dash to target location, dealing damage to enemies passed through." },
+                    { name: "Deadly Combo", desc: "Unleash a series of quick strikes on a single target, dealing massive physical damage." },
+                    { name: "Assassinate (Ultimate)", desc: "Mark a target enemy hero. After 1s, dash to them dealing massive physical damage. Resets on kill." }
+                ],
+                fighter: [
+                    { name: "Power Strike", desc: "Strike forward, dealing damage and slowing enemies hit by 40% for 1.5s." },
+                    { name: "Battle Cry", desc: "Gain 50% bonus attack speed and 20% lifesteal for 5s. Basic attacks reduce cooldown by 1s." },
+                    { name: "Whirlwind", desc: "Spin attack dealing damage to nearby enemies every 0.5s for 2s. Can move while spinning." },
+                    { name: "Rampage (Ultimate)", desc: "Enter a berserk state for 8s, gaining 30% bonus damage and 30% damage reduction. Immune to crowd control." }
+                ],
+                mage: [
+                    { name: "Magic Missile", desc: "Launch a magic projectile that damages the first enemy hit and splashes to nearby enemies." },
+                    { name: "Arcane Shield", desc: "Create a shield that absorbs 500(+80% Magic Power) magic damage for 3s." },
+                    { name: "Energy Burst", desc: "Release energy in an area, dealing magic damage and slowing enemies by 60% for 1.5s." },
+                    { name: "Cataclysm (Ultimate)", desc: "Channel powerful magic for 2s, dealing massive magic damage in a large area. Can be moved while channeling." }
+                ],
+                marksman: [
+                    { name: "Precise Shot", desc: "Fire a powerful shot that deals bonus damage based on distance (up to 100% more at max range)." },
+                    { name: "Tumble", desc: "Roll a short distance and empower next basic attack to deal 150% damage and slow target by 30%." },
+                    { name: "Volley", desc: "Fire 7 arrows in a cone, each dealing physical damage. Can critically strike." },
+                    { name: "Snipe (Ultimate)", desc: "Aim for 2s then fire a long-range shot that deals massive physical damage to first enemy hit. Global range." }
+                ],
+                tank: [
+                    { name: "Shield Bash", desc: "Charge forward, knocking back enemies and gaining a shield equal to 10% max HP for 3s." },
+                    { name: "Taunt", desc: "Force nearby enemies to attack you for 1.5s. Gain 50% damage reduction during taunt." },
+                    { name: "Ground Slam", desc: "Slam the ground, dealing magic damage and slowing enemies in an area by 50% for 2s." },
+                    { name: "Unbreakable (Ultimate)", desc: "Become immune to crowd control and reduce all damage taken by 40% for 5s. Taunt nearby enemies every second." }
+                ],
+                support: [
+                    { name: "Healing Wave", desc: "Heal an ally for 300(+50% Magic Power) HP over 3s. Can be cast on self." },
+                    { name: "Protective Barrier", desc: "Shield an ally for 500(+80% Magic Power) damage for 4s. Shield explodes when broken." },
+                    { name: "Energize", desc: "Increase movement speed by 40% and attack speed by 30% of nearby allies for 4s." },
+                    { name: "Divine Intervention (Ultimate)", desc: "Prevent an ally from dying for 3s, making them invulnerable. Cleanse all crowd control." }
+                ],
+                roamer: [
+                    { name: "Scout", desc: "Reveal an area of the map for 5s. Enemies in the area are revealed and slowed by 30%." },
+                    { name: "Mobility Boost", desc: "Increase movement speed by 60% for yourself and 30% for nearby allies for 3s." },
+                    { name: "Crowd Control", desc: "Create a zone that slows enemies by 50% for 3s. Enemies staying in zone for 1.5s are stunned." },
+                    { name: "Global Presence (Ultimate)", desc: "Teleport to any allied unit or structure after 3s channel. Cooldown reduced by 30s per takedown." }
+                ],
+                jungler: [
+                    { name: "Jungle Strike", desc: "Dash to target dealing bonus damage to jungle monsters. Deals 50% more damage to monsters." },
+                    { name: "Hunter's Mark", desc: "Mark an enemy hero. Your next 3 basic attacks against them deal bonus true damage." },
+                    { name: "Cleave", desc: "Your basic attacks cleave, dealing 40% damage to nearby enemies. Doubled against monsters." },
+                    { name: "Predator (Ultimate)", desc: "Enter stealth for 5s. Next basic attack deals massive damage and stuns for 1.5s. Movement speed increased by 50%." }
+                ]
+            };
+            
+            return baseSkills[hero.role] || baseSkills.assassin;
+        }
+
+        // Generate hero tips based on role
+        function generateHeroTips(hero) {
+            const baseTips = {
+                assassin: [
+                    "Wait for the right moment to engage - target squishy backline heroes when their crowd control skills are used",
+                    "Use bushes and fog of war to ambush unsuspecting enemies. Patience is key for assassins",
+                    "Always have an escape plan - save your mobility skills for disengaging after a kill",
+                    "Focus on farming early to reach your power spikes. Don't force unnecessary fights before level 4",
+                    "Coordinate with your team to set up kills. Let your tank initiate before you go in"
+                ],
+                fighter: [
+                    "Balance between dealing damage and survivability. Know when to engage and when to retreat",
+                    "Use your sustain to win extended trades. Fight near minion waves for extra lifesteal",
+                    "Look for opportunities to split push and create pressure when your team is grouped",
+                    "In team fights, protect your damage dealers while disrupting enemy backline",
+                    "Build according to enemy team composition. Adjust your items based on their damage type"
+                ],
+                mage: [
+                    "Position safely behind your frontline. Your survival is crucial for team fight damage",
+                    "Use your crowd control to peel for your marksman or set up kills for your assassin",
+                    "Manage your mana wisely in the early game. Buy mana regen items if needed",
+                    "Coordinate with your jungler for gank opportunities. Roam after clearing mid wave",
+                    "Save your escape skill for emergencies. Don't use it aggressively unless safe"
+                ],
+                marksman: [
+                    "Farm consistently - your items are crucial. Aim for at least 8 CS per minute",
+                    "Stay at maximum attack range in team fights. Positioning is everything for marksmen",
+                    "Position near your support for protection. Never face check bushes alone",
+                    "Don't face check bushes - use skills to check instead. Your vision is limited",
+                    "Prioritize objectives over kills. Your damage is crucial for taking towers and lord"
+                ],
+                tank: [
+                    "Initiate fights when your team is ready. Check their ultimates and mana before engaging",
+                    "Body block skill shots for your carries. Your HP is there to protect them",
+                    "Provide vision by checking bushes safely. Use skills to check before face checking",
+                    "Peel for your damage dealers when needed. Sometimes protecting is better than engaging",
+                    "Build according to enemy damage type. Stack armor against physical, magic resist against mages"
+                ],
+                support: [
+                    "Always stick with your carries. Your presence alone can deter enemy engages",
+                    "Use your abilities to enable your team. Buffs and heals are often better than damage",
+                    "Provide vision with your skills and items. Ward key objectives and jungle paths",
+                    "Save your crowd control for key moments. Interrupting one ultimate can win a fight",
+                    "Position between your carries and threats. Be ready to sacrifice yourself for them"
+                ],
+                roamer: [
+                    "Constantly rotate between lanes. Create pressure wherever the enemy isn't",
+                    "Secure vision around objectives. Control the river and jungle entrances",
+                    "Help your jungler with invades and ganks. Early game pressure wins lanes",
+                    "Communicate enemy movements to your team. Ping missing enemies and danger areas",
+                    "Adapt your playstyle based on team needs. Sometimes you need to engage, sometimes peel"
+                ],
+                jungler: [
+                    "Prioritize farming efficiency and objective control. Gold lead wins games",
+                    "Gank lanes when your ultimate is available. Time your ganks with lane states",
+                    "Secure the turtle and lord with your team. Smite timing is crucial",
+                    "Track the enemy jungler. Counter-gank when you predict their movements",
+                    "Adapt your pathing based on lane matchups. Gank losing lanes to stabilize them"
+                ]
+            };
+            
+            return baseTips[hero.role] || baseTips.assassin;
+        }
+
+        // Generate lane tips based on hero
+        function generateLaneTips(hero) {
+            const lanes = hero.lane.split('/');
+            const tips = [];
+            
+            lanes.forEach(lane => {
+                switch(lane.toLowerCase()) {
+                    case 'exp':
+                        tips.push(`In EXP Lane, focus on winning your 1v1 matchup and controlling the wave. Freeze near your tower to deny farm`);
+                        tips.push(`Rotate to team fights after pushing your lane. Use teleport to join important fights across the map`);
+                        tips.push(`Build sustain items first if facing poke champions. Win through attrition and outlasting your opponent`);
+                        break;
+                    case 'gold':
+                        tips.push(`In Gold Lane, prioritize farming over risky fights. Every minion is worth gold and experience`);
+                        tips.push(`Stay near your tower if the enemy jungler is missing. Track the map for potential ganks`);
+                        tips.push(`Coordinate with your support for safe farming. Communicate when you want to play aggressive or passive`);
+                        break;
+                    case 'mid':
+                        tips.push(`As Mid Laner, clear waves quickly and rotate to side lanes. Your mobility impacts the entire map`);
+                        tips.push(`Help secure river objectives with your jungler. Vision control wins mid lane`);
+                        tips.push(`Ward both sides of your lane to avoid ganks. Ping when your lane opponent is missing`);
+                        break;
+                    case 'jungle':
+                        tips.push(`As Jungler, prioritize farming efficiency and objective control. Path towards winning lanes`);
+                        tips.push(`Gank lanes when your ultimate is available or when enemies are overextended`);
+                        tips.push(`Secure the turtle and lord with your team. Time your smite perfectly to secure objectives`);
+                        break;
+                    case 'roam':
+                        tips.push(`As Roamer, provide vision and create map pressure. Be everywhere at once`);
+                        tips.push(`Rotate between lanes to help your teammates. Create numerical advantages`);
+                        tips.push(`Initiate fights when you have numerical advantage or catch enemies out of position`);
+                        break;
+                }
+            });
+            
+            // Add role-specific tips
+            if (hero.role === 'assassin') {
+                tips.push(`Look for isolated targets and avoid engaging in the middle of the enemy team. Pick your moments carefully`);
+            } else if (hero.role === 'tank') {
+                tips.push(`Initiate fights when key enemy skills are on cooldown. Track enemy ultimates before engaging`);
+            } else if (hero.role === 'marksman') {
+                tips.push(`Position safely behind your frontline in team fights. Your damage output is more important than getting kills`);
+            } else if (hero.role === 'mage') {
+                tips.push(`Save your crowd control for diving assassins or to protect your marksman. Zone control is key`);
+            }
+            
+            return tips.slice(0, 5); // Return max 5 tips
+        }
+
+        // Get role color
+        function getRoleColor(role) {
+            const colors = {
+                fighter: 'var(--fighter)',
+                mage: 'var(--mage)',
+                assassin: 'var(--assassin)',
+                marksman: 'var(--marksman)',
+                support: 'var(--support)',
+                tank: 'var(--tank)',
+                roamer: 'var(--roamer)',
+                jungler: 'var(--jungler)'
+            };
+            
+            return colors[role] || 'var(--primary)';
+        }
+
+        // Get role gradient for hero card background
+        function getRoleGradient(role) {
+            const gradients = {
+                fighter: '#e74c3c, #c0392b',
+                mage: '#9b59b6, #8e44ad',
+                assassin: '#34495e, #2c3e50',
+                marksman: '#f39c12, #e67e22',
+                support: '#1abc9c, #16a085',
+                tank: '#3498db, #2980b9',
+                roamer: '#2ecc71, #27ae60',
+                jungler: '#e67e22, #d35400'
+            };
+            
+            return gradients[role] || gradients.fighter;
+        }
+
+        // Filter heroes based on role and search
+        function filterHeroes() {
+            filteredHeroes = heroes.filter(hero => {
+                const matchesRole = currentFilter === 'all' || hero.role === currentFilter;
+                const matchesSearch = currentSearch === '' || 
+                    hero.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    hero.role.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    hero.lane.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    hero.specialty.toLowerCase().includes(currentSearch.toLowerCase());
+                
+                return matchesRole && matchesSearch;
+            });
+            
+            displayHeroes(filteredHeroes);
+            updateHeroCount(filteredHeroes.length);
+        }
+
+        // Update hero count display
+        function updateHeroCount(count) {
+            heroCount.innerHTML = `<p style="color: #aaa; margin-bottom: 20px; font-size: 1.1rem;">Menampilkan ${count} hero${count !== 1 ? 'es' : ''} dari total ${heroes.length}</p>`;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Role filter buttons
+            roleFilter.addEventListener('click', (e) => {
+                if (e.target.classList.contains('role-btn')) {
+                    // Update active button
+                    document.querySelectorAll('.role-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                    
+                    // Update filter
+                    currentFilter = e.target.dataset.role;
+                    filterHeroes();
+                }
+            });
+            
+            // Search input
+            heroSearch.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                filterHeroes();
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', () => {
+                heroModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === heroModal) {
+                    heroModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Scroll to top button
+            scrollTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Show/hide scroll to top button
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTop.style.display = 'flex';
+                } else {
+                    scrollTop.style.display = 'none';
+                }
+            });
+            
+            // Smooth scroll for navigation links
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update active nav link
+                    document.querySelectorAll('nav a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    
+                    // Get target section
+                    const targetId = e.target.getAttribute('href');
+                    if (targetId && targetId !== '#') {
+                        const targetSection = document.querySelector(targetId);
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('nav') && !e.target.closest('.mobile-menu-btn') && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+            
+            // Tier hero click - open modal for that hero
+            tierlistContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('tier-hero')) {
+                    const heroName = e.target.textContent;
+                    const hero = heroes.find(h => h.name === heroName);
+                    if (hero) {
+                        openHeroModal(hero);
+                    }
+                }
+            });
+            
+            // Prevent body scroll when modal is open
+            heroModal.addEventListener('touchmove', (e) => {
+                if (heroModal.style.display === 'block') {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
